@@ -40,7 +40,7 @@ At this point I began writing the Arduino code to control the camera and car wit
 
 The main idea of controlling the car was very similar to controlling the stepper motor, but it was much more complex. This was due to the fact that the car is driven by dual motors and also operates on two axes as opposed to one. I decided to do this by breaking the code into two main sections, one to handle the Y-axis input, and one to handle the X-axis input. 
 
-<img src="https://github.com/stiefwc/ECE387_Embedded_System/blob/main/wiki_images/DC_motor_Y_axis.png" width="1260" height="510">
+<img src="https://github.com/stiefwc/ECE387_Embedded_System/blob/main/wiki_images/DC_motor_Y_axis.png" width="945" height="382">
 
 
 
