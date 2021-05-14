@@ -28,21 +28,28 @@ This report documents the creation of a home-made camera dolly. The camera dolly
 
 
 ## Design Diary
+**Spiral Design Model**
+1. Control stepper motor and DC motors with one one axis input and constant speed
+2. Add dual axis functionality for DC motors to allow turning
+3. Add variable speed functionality to the stepper motor and DC motors
+
 The design of the Arduino camera dolly began with learning how to use the DC motors and stepper motor. This was as simple as wiring each DC motor to the L298N driver and wiring the driver to the output ports of the Arduino. This allowed me to test the equipment and also become familiar with the associated functions. Next I became familiar with the stepper motor and driver in a similar fashion. I wired stepper motor to the driver and wired the driver to the Arduino. Then I tested each joystick by wiring them to the Arduino and printing out the value which was being inputted. At this point I had tested all of the electronic the equipment I would need to build by camera dolly.
 
 The beginning of the code is quite simple. To start off, I am including the stepper library and defining each output pin. Next I am creating integers for each motor output, and calling initializing the stepper motor. Lastly, I initialize pins 1 through 6 as output pins.
 
 <img src="https://github.com/stiefwc/ECE387_Embedded_System/blob/main/wiki_images/Initialization_code.png" width="900" height="380">
 
-At this point I began writing the Arduino code to control the camera and car with each joystick. I began with writing the code for controlling the stepper motor with a single axis of the first joystick. The main concept behind the code that controlled the stepper motor was reading if the joystick was pressed left or right through the use of an if statement. Then, depending on which direction the joystick was pressed, the value that from the joystick was mapped to a value the driver can process. 
+At this point I began writing the Arduino code to control the camera and car with each joystick. I began with writing the code for controlling the stepper motor with a single axis of the first joystick. The main concept behind the code that controlled the stepper motor was reading if the joystick was pressed left or right through the use of an if statement. Then, depending on which direction the joystick was pressed, the value that from the joystick was mapped to a value the driver can process. The following code is placed inside of the main loop.
 
 <img src="https://github.com/stiefwc/ECE387_Embedded_System/blob/main/wiki_images/Stepper_motor_code.png" width="884" height="350">
 
-The main idea of controlling the car was very similar to controlling the stepper motor, but it was much more complex. This was due to the fact that the car is driven by dual motors and also operates on two axes as opposed to one. I decided to do this by breaking the code into two main sections, one to handle the Y-axis input, and one to handle the X-axis input. 
+The main idea of controlling the car was very similar to controlling the stepper motor, but it was much more complex. This was due to the fact that the car is driven by dual motors and also operates on two axes as opposed to one. I decided to do this by breaking the code into two main sections, one to handle the Y-axis input, and one to handle the X-axis input. Here is the code that handles the Y-axis input from the joystick. 
 
 <img src="https://github.com/stiefwc/ECE387_Embedded_System/blob/main/wiki_images/DC_motor_Y_axis.png" width="945" height="382">
 
+And here is the code that handles the X-axis input from the joystick, and then sends the output to each motor. 
 
+<img src="https://github.com/stiefwc/ECE387_Embedded_System/blob/main/wiki_images/DC_motor_X_axis.png" width="890" height="420">
 
 
 
