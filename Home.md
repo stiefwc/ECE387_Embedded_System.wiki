@@ -3,17 +3,18 @@
 ## Introduction
 A camera dolly is a commonly used piece of equipment for filmmaking and television production. When a camera is operated or carried by a person that is walking, the footage tends to be very shaky. The camera dolly was invented in 1907 to allow filmmakers to be able to capture smooth panoramic videos while the camera is moving locations and panning. There are many different iterations of this device, all of which have a camera mount or a built in camera, and wheels or tracks. The camera dolly solves a very important problem in the film and television industry, which is filming moving shots without shakiness. This report will be documenting the creation of a home-made camera dolly. This version of the camera dolly features an Arduino, two twelve-volt DC motors for the drive train, and a stepper motor for the panoramic camera control.
 
-<img src="https://github.com/stiefwc/ECE387_Embedded_System/blob/main/wiki_images/Back_right.png" width="360" height="270">
-<img src="https://github.com/stiefwc/ECE387_Embedded_System/blob/main/wiki_images/Bottom.png" width="360" height="270">
-<img src="https://github.com/stiefwc/ECE387_Embedded_System/blob/main/wiki_images/Top_left.png" width="360" height="270">
-<img src="https://github.com/stiefwc/ECE387_Embedded_System/blob/main/wiki_images/Top_right.png" width="360" height="270">
+<img src="https://github.com/stiefwc/ECE387_Embedded_System/blob/main/wiki_images/Back_right.png" width="360" height="270"> <img src="https://github.com/stiefwc/ECE387_Embedded_System/blob/main/wiki_images/Bottom.png" width="360" height="270">
+<img src="https://github.com/stiefwc/ECE387_Embedded_System/blob/main/wiki_images/Top_left.png" width="360" height="270"> <img src="https://github.com/stiefwc/ECE387_Embedded_System/blob/main/wiki_images/Top_right.png" width="360" height="270">
+
+[Click here for a video demonstration of the camera dolly.](https://youtu.be/5dX1Bid8B60)
+
 
 
 ***
 
 
 ## Description
-This report documents the creation of a home-made camera dolly. The camera dolly is controlled by two joysticks, one which controls the movement of the car, and one which controls the movement of the panoramic camera attachment. The camera portion features a stepper motor for clockwise and counterclockwise motion, paired with a driver which is controlled by a single axis of the first joystick. The car features an independent drivetrain through the use of two DC motors, which allows for skid-steering. The stepper motor and dual DC motors all feature variable speed through the use of PWM. 
+The camera dolly is controlled by two joysticks, one which controls the movement of the car, and one which controls the movement of the panoramic camera attachment. The camera portion features a stepper motor for clockwise and counterclockwise motion, paired with a driver which is controlled by a single axis of the first joystick. The car features an independent drivetrain through the use of two DC motors, which allows for skid-steering. The stepper motor and dual DC motors all feature variable speed through the use of PWM. 
 
 
 ### Components
@@ -24,6 +25,7 @@ This report documents the creation of a home-made camera dolly. The camera dolly
 * 28BYJ-48 Stepper Motor
 * ULN2003 Stepper Motor Driver
 * 9.6 volt Battery Pack
+* Breadboard
 ***
 
 
@@ -51,12 +53,6 @@ And here is the code that handles the X-axis input from the joystick, and then s
 
 <img src="https://github.com/stiefwc/ECE387_Embedded_System/blob/main/wiki_images/DC_motor_X_axis.png" width="890" height="420">
 
-
-
-
-
-
-
 ***
 
 ## How to Use
@@ -67,6 +63,19 @@ Once the physical camera dolly has been built, you will need to wire the compone
 ![](https://github.com/stiefwc/ECE387_Embedded_System/blob/main/wiki_images/Wiring%20Diagram.png)
 
 The wiring diagram seems complicated at first, but it is actually quite simple when analyzed piece by piece. First, each joystick is wired to three analog pins on the Arduino, as well as a +5 volt connection and ground.  Next, the positive lead from the battery pack is run to the Vin connection on the Arduino as well as the L298N driver board. The negative lead runs to the ground on the Arduino as well as the L298N Driver board. Then the L298N driver is wired to the Arduino through 6 output pins, I used pins 1 through 6. The ULN2003 driver is wired to the Arduino through four output pins, I used pins 8 though 11. Lastly, we need to wire the motors to their drivers; the stepper motor plugs directly into its driver board whereas each DC motor needs to have the positive and negative terminals wired together.
+
+***
+
+## Design analysis
+
+One aspect of the project I would improve on next time is the build quality. Since I am located in Oxford, I do not have access to the same tools I have at home. I would have preferred to attach the motors to the body with metal brackets instead of epoxy putty. Something else I would like to improve is the top speed of the camera dolly, which could be achieved by using DC motors with a different gearbox ration. Lastly, the design would be much easier and more fun to use if the joysticks used bluetooth to control the car wirelessly.
+
+Overall, I think the Arduino camera dolly turned out very well. Building and programming the camera dolly was very challenging, but the final product exceeded my expectations. I was able to build a robotic car with an independent drivetrain, which is controlled by a dual axis input from a joystick. I was also successful at mounting the panoramic camera attachment and controlling that with a single axis input from a joystick. The car functioned as I had planned which I believe is a success. Building the camera dolly helped me become much more familiar with Arduino components as well as the Arduino IDE, and I also learned how to use the spiral design model. Overall, I believe the final project for ECE387 was a great learning experience.
+
+
+
+
+
 
 ***
 
@@ -83,23 +92,5 @@ The wiring diagram seems complicated at first, but it is actually quite simple w
 
 ***
 
-
-## Differentiating Features
-
-
-
-
-
-
-***
-
-## Design analysis
-
-
-
-
-
-
-***
 
 
